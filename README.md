@@ -26,7 +26,7 @@ models/
 3. **LED ring**: the LED strips are glued around it
 4. **Plant pot**: the top part, with a slot for the moisture sensor
 
-The parts are stacked in this order. The STL files are already oriented for printing, so the electronics container is upside down.
+The parts are stacked in this order. The electronics container, the LED ring and the plant pot are screwed together with 4 screws 3.0x16mm, and the bottom is attached with 4 screws 2.5x10mm. The STL files are already oriented for printing, so the electronics container is upside down.
 
 ## Wiring
 
@@ -40,7 +40,7 @@ The parts are stacked in this order. The STL files are already oriented for prin
 | GPIO27 | Red LED strip + (through a 470Ω resistor) |
 | GND | Sensor GND, LED strip − (both colors) |
 | JST | Li-Ion battery |
-| USB-C | USB-C panel mount in the case wall (for charging) |
+| USB-C | USB-C panel mount in the case wall, so the battery can be charged without opening the case |
 
 The battery voltage is measured through the Feather's built-in voltage divider on GPIO35, so it needs no extra wire. The LED strips are 5V USB strips: cut off the USB plug and controller, and solder the wires directly to the strip.
 
