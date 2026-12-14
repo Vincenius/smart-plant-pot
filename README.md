@@ -11,6 +11,7 @@ https://vincentwill.com/blog/2026-12-14-smart-plant-pot/
 firmware/
   esphome/plant-pot.yaml     ESPHome config for the pot
   esphome/secrets.yaml.example
+docs/wiring.svg              wiring diagram
   tests/led-test/            Arduino sketch: turns both LED strips on
   tests/sensor-test/         Arduino sketch: prints the raw sensor voltage
 models/
@@ -29,14 +30,17 @@ The parts are stacked in this order. The STL files are already oriented for prin
 
 ## Wiring
 
+![Wiring diagram](docs/wiring.svg)
+
 | Feather pin | Connected to |
 |---|---|
 | GPIO32 | Sensor VCC (only switched on while measuring) |
 | GPIO34 (A2) | Sensor signal |
-| GPIO33 | Blue LED strip + (through a series resistor) |
-| GPIO27 | Red LED strip + (through a series resistor) |
+| GPIO33 | Blue LED strip + (through a 2.2kΩ resistor) |
+| GPIO27 | Red LED strip + (through a 470Ω resistor) |
 | GND | Sensor GND, LED strip − (both colors) |
 | JST | Li-Ion battery |
+| USB-C | USB-C panel mount in the case wall (for charging) |
 
 The battery voltage is measured through the Feather's built-in voltage divider on GPIO35, so it needs no extra wire. The LED strips are 5V USB strips: cut off the USB plug and controller, and solder the wires directly to the strip.
 
@@ -56,4 +60,3 @@ You can check the wiring before installing ESPHome with the two test sketches in
 | `input_boolean.plant_pot_stay_awake` | keeps the pot awake, e.g. for over-the-air updates | off |
 
 The blog post explains each step in more detail.
-# smart-plant-pot

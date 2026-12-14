@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 1000 710" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#212529">
+  <title>Wiring diagram of the smart plant pot</title>
+  <rect y="70" width="1000" height="710" fill="#ffffff"/>
+
+  <!-- ===== GND (drawn first, so everything else sits on top) ===== -->
+  <g fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round">
+    <!-- LED strips (−) down to the rail -->
+    <path d="M50 300 H25 V680"/>
+    <path d="M50 390 H25"/>
+    <!-- rail -->
+    <path d="M25 680 H680"/>
+    <!-- Feather GND + sensor GND down to the rail -->
+    <path d="M620 345 H760"/>
+    <path d="M680 345 V680"/>
+  </g>
+  <g fill="#212529">
+    <circle cx="25" cy="390" r="6"/>
+    <circle cx="680" cy="345" r="6"/>
+  </g>
+  <rect x="270" y="664" width="190" height="32" rx="16" fill="#212529"/>
+  <text x="365" y="686" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">GND (all connected)</text>
+
+  <!-- ===== Feather ===== -->
+  <rect x="380" y="150" width="240" height="320" rx="16" fill="#1f2d3a"/>
+  <g fill="#ffffff" font-size="15">
+    <text x="398" y="235">GPIO32</text>
+    <text x="398" y="305">GPIO33</text>
+    <text x="398" y="340">GPIO27</text>
+    <text x="602" y="245" text-anchor="end">A2 / GPIO34</text>
+    <text x="602" y="350" text-anchor="end">GND</text>
+  </g>
+  <text x="500" y="388" fill="#ffffff" text-anchor="middle" font-size="16">Adafruit</text>
+  <text x="500" y="411" fill="#ffffff" text-anchor="middle" font-weight="700">ESP32 Feather V2</text>
+  <text x="500" y="433" fill="#adb5bd" text-anchor="middle" font-size="12">battery voltage: built in (GPIO35)</text>
+  <text x="460" y="456" fill="#ced4da" text-anchor="middle" font-size="13">USB-C</text>
+  <text x="560" y="456" fill="#ced4da" text-anchor="middle" font-size="13">JST</text>
+
+  <!-- ===== USB-C panel mount ===== -->
+  <path d="M460 484 V575 H440" fill="none" stroke="#868e96" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="436" y="460" width="48" height="24" rx="6" fill="#adb5bd" stroke="#495057" stroke-width="2"/>
+  <rect x="210" y="540" width="230" height="74" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="2"/>
+  <text x="226" y="568" font-weight="700">USB-C panel mount</text>
+  <text x="226" y="594" font-size="14" fill="#495057">plugs into the Feather's USB-C</text>
+
+  <!-- ===== Battery ===== -->
+  <path d="M552 484 V540" stroke="#e03131" stroke-width="4"/>
+  <path d="M568 484 V540" stroke="#212529" stroke-width="4"/>
+  <rect x="538" y="462" width="44" height="22" rx="3" fill="#f8f9fa" stroke="#495057" stroke-width="2"/>
+  <rect x="490" y="540" width="170" height="74" rx="8" fill="#fff4e6" stroke="#f08c00" stroke-width="2"/>
+  <text x="506" y="568" font-weight="700">Li-Ion battery</text>
+  <text x="506" y="594" font-size="14" fill="#495057">3.7V · 5000mAh</text>
+
+  <!-- ===== Soil moisture sensor ===== -->
+  <text x="760" y="190" font-weight="700">Soil moisture sensor</text>
+  <rect x="760" y="205" width="200" height="170" rx="8" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+  <g font-size="14">
+    <text x="772" y="245">SIG</text>
+    <text x="772" y="280" fill="#868e96">NC</text>
+    <text x="772" y="315">VCC</text>
+    <text x="772" y="350">GND</text>
+  </g>
+  <text x="840" y="285" font-size="14" fill="#495057">Seeed Grove,</text>
+  <text x="840" y="303" font-size="14" fill="#495057">capacitive</text>
+  <path d="M620 240 H760" fill="none" stroke="#f59f00" stroke-width="4"/>
+  <path d="M760 310 H700 V248 A8 8 0 0 0 700 232 V110 H340 V230 H380" fill="none" stroke="#e03131" stroke-width="4" stroke-linejoin="round"/>
+  <text x="520" y="98" font-size="14" fill="#495057" text-anchor="middle">sensor power, only switched on while measuring</text>
+
+  <!-- ===== LED strips ===== -->
+  <!-- blue: GPIO33 → 2.2 kΩ → + -->
+  <path d="M380 300 H210" fill="none" stroke="#1c7ed6" stroke-width="4"/>
+  <rect x="250" y="290" width="60" height="20" rx="4" fill="#f3e5c0" stroke="#8d6e63" stroke-width="2"/>
+  <path d="M262 290 v20 M274 290 v20 M286 290 v20" stroke="#8d6e63" stroke-width="3"/>
+  <text x="280" y="281" font-size="15" text-anchor="middle" font-weight="700">2.2 kΩ</text>
+  <rect x="50" y="282" width="160" height="36" rx="6" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/>
+  <text x="62" y="306" font-size="15" font-weight="700">−</text>
+  <text x="130" y="306" font-size="15" text-anchor="middle">Blue LED strip</text>
+  <text x="196" y="306" font-size="15" font-weight="700" text-anchor="end">+</text>
+
+  <!-- red: GPIO27 → 470 Ω → + -->
+  <path d="M380 335 H350 V390 H210" fill="none" stroke="#e03131" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="250" y="380" width="60" height="20" rx="4" fill="#f3e5c0" stroke="#8d6e63" stroke-width="2"/>
+  <path d="M262 380 v20 M274 380 v20 M286 380 v20" stroke="#8d6e63" stroke-width="3"/>
+  <text x="280" y="371" font-size="15" text-anchor="middle" font-weight="700">470 Ω</text>
+  <rect x="50" y="372" width="160" height="36" rx="6" fill="#ffc9c9" stroke="#e03131" stroke-width="2"/>
+  <text x="62" y="396" font-size="15" font-weight="700">−</text>
+  <text x="130" y="396" font-size="15" text-anchor="middle">Red LED strip</text>
+  <text x="196" y="396" font-size="15" font-weight="700" text-anchor="end">+</text>
+
+  <!-- ===== Pads ===== -->
+  <g fill="#e9c46a" stroke="#b08900" stroke-width="2">
+    <circle cx="380" cy="230" r="7"/>
+    <circle cx="380" cy="300" r="7"/>
+    <circle cx="380" cy="335" r="7"/>
+    <circle cx="620" cy="240" r="7"/>
+    <circle cx="620" cy="345" r="7"/>
+  </g>
+
+  <!-- ===== Legend ===== -->
+  <g font-size="14" fill="#495057">
+    <text x="25" y="732">Black wires are GND: the Feather's GND pin, the sensor's GND and the − of both LED strips are all connected. NC = not connected.</text>
+    <text x="25" y="756">The LED strips are 5V USB strips with the USB plug and controller cut off.</text>
+  </g>
+</svg>
