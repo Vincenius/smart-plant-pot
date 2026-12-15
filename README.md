@@ -2,7 +2,7 @@
 
 A 3D printed plant pot that shows the moisture of the potting soil with a light ring: **blue** when everything is fine, **red** when the plant needs water. An Adafruit ESP32 Feather V2 measures the soil moisture three times a day, sends the values to Home Assistant via ESPHome and sleeps in between, so the pot runs on a battery.
 
-**Read the full blog post, with the parts list, the build and the Home Assistant setup:**
+**Read the full blog post, with the parts list and the build:**
 https://vincentwill.com/blog/2026-12-14-smart-plant-pot/
 
 ## What's in this repository
@@ -46,17 +46,31 @@ The battery voltage is measured through the Feather's built-in voltage divider o
 
 You can check the wiring before installing ESPHome with the two test sketches in `firmware/tests/` (Arduino IDE with the ESP32 board package).
 
-## Firmware
+## Firmware & Home Assistant setup
 
-1. Copy `firmware/esphome/secrets.yaml.example` to `secrets.yaml` and fill in your Wi-Fi and keys.
-2. Adjust the timezone (`time:` → `timezone`) and, if you like, the wake-up times (`day_start`, `midday`, `night_start`, default 7:00, 13:00 and 22:00).
-3. Build the firmware with ESPHome, flash it once via USB, add the device in Home Assistant and create these helpers:
+The ESPHome config is in `firmware/esphome/plant-pot.yaml`.
+
+1. **Add the secrets:** copy `firmware/esphome/secrets.yaml.example` to `secrets.yaml` and fill in `wifi_ssid`, `wifi_password`, `plant_pot_api_key` and `plant_pot_ota_password`. If you create a new device in the ESPHome Device Builder, it generates an API key for you.
+2. **Adjust the config:** set the timezone (`time:` → `timezone`) and, if you like, the wake-up times (`day_start`, `midday`, `night_start`, default 7:00, 13:00 and 22:00).
+3. **Flash the firmware:** build the firmware with ESPHome and flash the first version via USB, e.g. with [ESPHome Web](https://web.esphome.io). After that, updates can be installed over Wi-Fi (see below).
+4. **Add the device:** as soon as the pot is connected to the Wi-Fi, Home Assistant discovers it. Go to *Settings → Devices & services*, click *Configure* on the new "Plant Pot" device and enter the API key.
+5. **Create the helpers:** a few settings are read from Home Assistant every time the pot wakes up, so you can change them without flashing new firmware. Create them under *Settings → Devices & services → Helpers*. The entity ID comes from the name, so a number helper called "Plant Pot Voltage Dry" becomes `input_number.plant_pot_voltage_dry`.
 
 | Helper | Meaning | Default |
 |---|---|---|
-| `input_number.plant_pot_voltage_dry` | sensor voltage at 0% moisture | 1.95V |
-| `input_number.plant_pot_voltage_wet` | sensor voltage at 100% moisture | 1.65V |
+| `input_number.plant_pot_voltage_dry` | sensor voltage at 0% moisture (sensor in the air) | 1.95V |
+| `input_number.plant_pot_voltage_wet` | sensor voltage at 100% moisture (freshly watered soil) | 1.65V |
 | `input_number.plant_pot_red_threshold` | below this moisture (%) the LED turns red | 10 |
-| `input_boolean.plant_pot_stay_awake` | keeps the pot awake, e.g. for over-the-air updates | off |
+| `input_boolean.plant_pot_stay_awake` | keeps the pot awake instead of going to sleep, e.g. for over-the-air updates | off |
 
-The blog post explains each step in more detail.
+6. **Calibrate the sensor:** the pot also reports the raw sensor voltage ("Sensor Voltage"). Note the value when the soil is dry and right after watering, and put both values into the voltage helpers.
+
+After that, Home Assistant shows the soil moisture, the battery level, a "Needs Water" sensor and the current LED color. Because the pot sleeps most of the day, the values only change when it wakes up.
+
+### Updates over Wi-Fi
+
+Switch on the `plant_pot_stay_awake` helper, wait until the pot wakes up the next time and install the update from the ESPHome Device Builder. When you switch the helper off again, the pot goes back to sleep.
+
+## License
+
+[MIT](LICENSE): this covers the firmware, the test sketches, the wiring diagram and the 3D models (STL and Rhino files).
