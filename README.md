@@ -73,4 +73,5 @@ Switch on the `plant_pot_stay_awake` helper, wait until the pot wakes up the nex
 
 ## License
 
-[MIT](LICENSE): this covers the firmware, the test sketches, the wiring diagram and the 3D models (STL and Rhino files).
+- **Code** (`firmware/`, including the test sketches): [MIT](LICENSE)
+- **3D models and wiring diagram** (`models/`, `docs/`): [CC BY 4.0](LICENSE-CC-BY-4.0). You can print, remix and share them, also commercially, as long as you credit Vincent Will and link to this repository.
